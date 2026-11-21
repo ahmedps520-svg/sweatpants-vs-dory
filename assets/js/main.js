@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  var API = 'https://salmanalghamdi.tailaacd46.ts.net/p/rcqpmobndclconwzwbsw/functions/v1/api/rpc/';
+  var API = 'https://api.forgebase.art/p/rcqpmobndclconwzwbsw/functions/v1/api/rpc/';
   var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJmb3JnZWJhc2UiLCJyZWYiOiJyY3FwbW9ibmRjbGNvbnd6d2JzdyIsInJvbGUiOiJhbm9uIiwia2lkIjoiM2Y4ZTgxNmQtNDJiZS00MmE0LTg2ZjgtYjM3ODk5ZGNlYzFkIiwiaWF0IjoxNzkzNDUwNjM3fQ.Fsi-B6N0kaeq2AH45g3gL0PMCYtuK4aKaIEa7FuoseI';   // anon key: public by design
   var SLUG = 'sweatpants-vs-dory';
   var TZ = 'Asia/Riyadh';
