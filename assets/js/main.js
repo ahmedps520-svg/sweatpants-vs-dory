@@ -1,13 +1,12 @@
 /* ==========================================================
    SWEATPANTS vs DORY — countdown, live predictions, line-ups
-   Kick-off, venue and score live in Mamar's ForgeBase (table bet_matches),
-   so setting the date there updates every phone at once.
+   Kick-off, venue and score live in the Mamar API on Cloudflare (table
+   bet_matches), so setting the date there updates every phone at once.
    ========================================================== */
 (function () {
   'use strict';
 
-  var API = 'https://api.forgebase.art/p/rcqpmobndclconwzwbsw/functions/v1/api/rpc/';
-  var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJmb3JnZWJhc2UiLCJyZWYiOiJyY3FwbW9ibmRjbGNvbnd6d2JzdyIsInJvbGUiOiJhbm9uIiwia2lkIjoiM2Y4ZTgxNmQtNDJiZS00MmE0LTg2ZjgtYjM3ODk5ZGNlYzFkIiwiaWF0IjoxNzkzNDUwNjM3fQ.Fsi-B6N0kaeq2AH45g3gL0PMCYtuK4aKaIEa7FuoseI';   // anon key: public by design
+  var API = 'https://mamar-api.alfikr.workers.dev/rpc/';
   var SLUG = 'sweatpants-vs-dory';
   var TZ = 'Asia/Riyadh';
   var MATCH_MINUTES = 90;                                         // for the calendar entry
@@ -126,7 +125,7 @@
   function rpc(name, p) {
     return fetch(API + name, {
       method: 'POST',
-      headers: { 'content-type': 'application/json', apikey: KEY, authorization: 'Bearer ' + KEY },
+      headers: { 'content-type': 'application/json' },
       body: JSON.stringify(p)
     }).then(function (r) {
       return r.json().catch(function () { return null; }).then(function (j) {
